@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SellZoneBD - Bangladesh's Premier Digital Marketplace</title>
+    <meta name="description" content="Buy and sell digital products in Bangladesh. Templates, graphics, software, ebooks and more.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #f59e0b;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--white);
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 1rem 2rem;
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Categories */
+        .categories {
+            padding: 4rem 2rem;
+            background: var(--light-gray);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .category-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 4rem 2rem;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .product-rating {
+            color: var(--secondary);
+        }
+        
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Features Section */
+        .features {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-item p {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .btn-white {
+            background: var(--white);
+            color: var(--primary);
+        }
+        
+        .btn-white:hover {
+            background: var(--light-gray);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .payment-badge {
+            background: var(--white);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">SellZone<span style="color: #f59e0b;">BD</span></a>
+            <ul class="nav-links">
+                <li><a href="/">হোম</a></li>
+                <li><a href="#categories">ক্যাটাগরি</a></li>
+                <li><a href="#products">পণ্য</a></li>
+                <li><a href="#sellers">বিক্রেতা</a></li>
+                <li><a href="#about">আমাদের সম্পর্কে</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#login" class="btn btn-outline">লগইন</a>
+                <a href="#sell" class="btn btn-primary">বিক্রয় শুরু করুন</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>বাংলাদেশের সেরা ডিজিটাল মার্কেটপ্লেস</h1>
+            <p>টেমপ্লেট, গ্রাফিক্স, সফটওয়্যার, ই-বুক এবং আরও অনেক কিছু কিনুন এবং বিক্রয় করুন</p>
+            
+            <div class="search-box">
+                <input type="text" placeholder="আপনি কি খুঁজছেন?">
+                <button>খুঁজুন</button>
+            </div>
+            
+            <div class="payment-methods">
+                <span class="payment-badge">💳 bKash</span>
+                <span class="payment-badge">💳 Nagad</span>
+                <span class="payment-badge">💳 Rocket</span>
+                <span class="payment-badge">💳 Bank Transfer</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">জনপ্রিয় ক্যাটাগরি</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">🎨</div>
+                    <h3>গ্রাফিক্স ডিজাইন</h3>
+                    <p>লোগো, ব্যানার, ফ্লায়ার</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💻</div>
+                    <h3>ওয়েব টেমপ্লেট</h3>
+                    <p>WordPress, HTML, React</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📱</div>
+                    <h3>মোবাইল অ্যাপ</h3>
+                    <p>Android, iOS টেমপ্লেট</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📚</div>
+                    <h3>ই-বুক</h3>
+                    <p>শিক্ষামূলক, ব্যবসা</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎬</div>
+                    <h3>ভিডিও টেমপ্লেট</h3>
+                    <p>After Effects, Premiere Pro</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🔌</div>
+                    <h3>সফটওয়্যার</h3>
+                    <p>প্লাগইন, স্ক্রিপ্ট</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">ফিচার্ড পণ্য</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">🛒</div>
+                    <div class="product-info">
+                        <h3>E-Commerce WordPress Theme</h3>
+                        <div class="seller-info">
+                            <span>👤 Lizon Web Studio</span>
+                        </div>
+                        <div class="product-meta">
+                            <span class="product-price">৳2,500</span>
+                            <span class="product-rating">⭐ 4.8 (45)</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">বিস্তারিত দেখুন</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">📱</div>
+                    <div class="product-info">
+                        <h3>Mobile App UI Kit</h3>
+                        <div class="seller-info">
+                            <span>👤 Design Pro BD</span>
+                        </div>
+                        <div class="product-meta">
+                            <span class="product-price">৳1,800</span>
+                            <span class="product-rating">⭐ 4.9 (38)</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">বিস্তারিত দেখুন</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);">🎨</div>
+                    <div class="product-info">
+                        <h3>Logo Design Bundle</h3>
+                        <div class="seller-info">
+                            <span>👤 Creative BD</span>
+                        </div>
+                        <div class="product-meta">
+                            <span class="product-price">৳999</span>
+                            <span class="product-rating">⭐ 5.0 (62)</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">বিস্তারিত দেখুন</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">📚</div>
+                    <div class="product-info">
+                        <h3>Digital Marketing E-Book</h3>
+                        <div class="seller-info">
+                            <span>👤 Knowledge Hub BD</span>
+                        </div>
+                        <div class="product-meta">
+                            <span class="product-price">৳599</span>
+                            <span class="product-rating">⭐ 4.7 (89)</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">বিস্তারিত দেখুন</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">কেন SellZoneBD বেছে নেবেন?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h3>নিরাপদ পেমেন্ট</h3>
+                    <p>bKash, Nagad এবং Bank Transfer সহ নিরাপদ পেমেন্ট সিস্টেম</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <h3>যাচাইকৃত বিক্রেতা</h3>
+                    <p>সকল বিক্রেতা যাচাইকৃত এবং বিশ্বস্ত</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>দ্রুত ডাউনলোড</h3>
+                    <p>পেমেন্টের পর তৎক্ষণাৎ ডিজিটাল পণ্য ডাউনলোড করুন</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💬</div>
+                    <h3>২৪/৭ সাপোর্ট</h3>
+                    <p>যেকোনো সমস্যায় আমাদের সাপোর্ট টিম সবসময় প্রস্তুত</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>আপনার ডিজিটাল পণ্য বিক্রয় করুন</h2>
+            <p>হাজারো ক্রেতার কাছে পৌঁছান এবং আয় শুরু করুন আজই</p>
+            <a href="#seller-register" class="btn btn-white">বিক্রেতা হিসেবে যুক্ত হন</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SellZoneBD সম্পর্কে</h3>
+                <p>বাংলাদেশের প্রথম ডিজিটাল মার্কেটপ্লেস যেখানে আপনি আপনার ডিজিটাল পণ্য কিনতে এবং বিক্রয় করতে পারবেন সহজেই।</p>
+            </div>
+            <div class="footer-section">
+                <h3>গুরুত্বপূর্ণ লিংক</h3>
+                <ul>
+                    <li><a href="#">আমাদের সম্পর্কে</a></li>
+                    <li><a href="#">বিক্রেতা হন</a></li>
+                    <li><a href="#">শর্তাবলী</a></li>
+                    <li><a href="#">গোপনীয়তা নীতি</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>সাহায্য</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">পেমেন্ট গাইড</a></li>
+                    <li><a href="#">রিফান্ড পলিসি</a></li>
+                    <li><a href="#">যোগাযোগ করুন</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>যোগাযোগ</h3>
+                <ul>
+                    <li>📧 info@sellzonebd.com</li>
+                    <li>📱 +880 1XXX-XXXXXX</li>
+                    <li>📍 Dhaka, Bangladesh</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SellZoneBD. All rights reserved. Developed by Lizon Web Studio</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-box button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-box input').value;
+            console.log('Searching for:', searchTerm);
+            // Add search logic here
+        });
+    </script>
+</body>
+</html>
